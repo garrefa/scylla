@@ -14,7 +14,7 @@ code { padding: 1px 5px; border-radius: var(--oh-radius-small); background: colo
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--oh-space-8); min-height: 40px; padding: 8px 20px; border: 0; border-radius: var(--oh-radius-pill);
   background: var(--oh-primary); color: var(--oh-on-primary); font: var(--oh-ui); text-decoration: none; cursor: pointer; }
 .btn.quiet { background-color: var(--oh-surface); color: var(--oh-text); }
-:is(.card, .prlist) .btn.quiet { background-color: var(--oh-bg); }
+:is(.card, .card-modal, .prlist) .btn.quiet { background-color: var(--oh-bg); }
 .btn:disabled { opacity: .5; cursor: default; }
 .icon-btn { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--oh-radius-pill); background: none; color: var(--oh-muted); cursor: pointer; }
 .icon-btn:hover { background: var(--oh-surface); color: var(--oh-text); }

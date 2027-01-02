@@ -425,7 +425,7 @@ The top row starts with four shared widgets (`widgets/public/machine.tsx`), each
 
 ### Process view
 
-With the key, an open Working card whose session is known starts with what that session runs now (`ProcView` in `app/cardparts.tsx`), busiest first, with a total line: CPU, memory, disk read and written, network in and out. Disk and network are totals since each process started. It reads `GET /api/procs/<card>` (key needed) every 2 seconds while the card is open.
+With the key, an open Working card whose session is known ends with what that session runs now (`ProcView` in `app/cardparts.tsx`), busiest first, with a total line: CPU, memory, disk read and written, network in and out. Disk and network are totals since each process started. It reads `GET /api/procs/<card>` (key needed) every 2 seconds while the card is open.
 
 `lib/procs.ts` finds the processes: the ones whose environment has `CLAUDE_CODE_HOST_SESSION_ID=<id>` (the Claude app sets it on the session's `claude` process; for Codex, `CODEX_THREAD_ID` in its shells), and everything they started. On macOS, CPU and memory come from `ps`, memory as the physical footprint from `proc_pid_rusage` (a short `/usr/bin/python3` helper, `DASHBOARD_PYTHON` to change it) with `ps` RSS as the fallback, disk bytes from the same call, and network bytes from `nettop -n`. On Linux the same numbers come from `/proc` (`stat`, `status`, `io` and `environ`); CPU is the change in process ticks between samples. On Windows, `lib/procs_win.py` lists processes and reads times, working set, I/O counters and the session id; CPU is the change in process time between samples. Linux and Windows leave network bytes empty. The environment holds tokens, so only that one variable is matched and none of it is returned; command lines lose anything that looks like a secret and stop at 300 characters. A background command whose shell has ended belongs to the system's first process, so it drops out of the list. Passing a fake `exec` to `sessionProcs` or `machine` still uses the macOS commands, so the tests can run on any system.
 
@@ -460,7 +460,7 @@ The body of a waiting card, from top to bottom. Each part shows only when it has
 7. A warning when the session isn't listening or hasn't read the answer, with a link to open it in Claude
 8. The answer form
 
-A working or done card still shows `about`, `context`, `needs`, commands, background, subsessions, links and the session, in that order.
+A working or done card still shows `about`, `context`, `needs`, commands, background, subsessions, links and the session, in that order. With the key, the process view comes last, below everything else.
 
 Waiting cards not yet answered also have Dismiss beside the send button. After a confirm, it posts `NUDGE` from `lib/questions.ts` as the answer, which tells the session the owner already replied in their conversation in Claude or Codex.
 

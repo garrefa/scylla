@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { Proc } from "../lib/procs";
 import { sortProcs, type SortKey } from "../lib/procsort";
+import { createPortal } from "react-dom";
 import { Icon } from "./parts";
 
 /** A card's body in a window that almost fills the page. Escape or the close button closes it. */
@@ -13,7 +14,8 @@ export function CardModal({ title, onClose, children }: { title: string; onClose
     if (d && !d.open) d.showModal();
     return () => d?.close();
   }, []);
-  return (
+  // in <body>, not in the card: when the list reorders, React moves the card, and a moved dialog stops being modal and loses its scroll
+  return createPortal(
     <dialog ref={ref} className="modal card-modal" aria-label={title} onClose={onClose} data-motion="fade">
       <div className="modal-head">
         <h2>{title}</h2>
@@ -22,7 +24,8 @@ export function CardModal({ title, onClose, children }: { title: string; onClose
         </button>
       </div>
       {children}
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }
 
