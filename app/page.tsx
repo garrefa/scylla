@@ -429,7 +429,6 @@ export default function Page() {
                     {open && (
                       <CardModal title={heading} onClose={() => setExpanded((x) => ({ ...x, [c.session]: null }))}>
                       <CopyScope.Provider value={`${c.session}|${c.updated}`}><div className="body">
-                        {showProcs && <ProcView session={c.session} apiKey={key} />}
                         {st === "waiting" ? (
                           <>
                             {c.about && (
@@ -616,6 +615,7 @@ export default function Page() {
                             </div>
                           </form>
                         )}
+                        {showProcs && <ProcView session={c.session} apiKey={key} />}
                       </div></CopyScope.Provider>
                       </CardModal>
                     )}
