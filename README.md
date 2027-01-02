@@ -84,7 +84,7 @@ On the page:
 - A waiting card shows the situation first, then what the answer does not approve, then the question. The recommended choice is first.
 - Pick an option, or write your own answer, then press **Send answer**.
 - After you answer, the card moves to **Working**.
-- **Dismiss** in **Done**, held for a moment, clears that column. Nothing is deleted; a session can write the card again.
+- **Dismiss** in **Done** clears that column. Nothing is deleted; a session can write the card again.
 
 ## Widgets and buttons
 

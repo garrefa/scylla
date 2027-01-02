@@ -411,7 +411,7 @@ The columns are Working, Needs you, then Done. Cards are sorted by `updated`, ne
 The **Done** header also has:
 
 - Done's counter is not the cards in the column but the sessions with a `done` card saved since the last reset, dismissed ones included. Each session counts once. `POST /api/done` resets it; the page has no button for that.
-- **Dismiss**, at the end of Done's heading, with the key and only while the column has cards: a hold-to-confirm button (APP-GUIDE "Hold-to-confirm button", `HoldButton` in `app/cardparts.tsx`). Held for 1.5 seconds, mouse, touch, Space or Enter, it fills from the left and then dismisses every card the column shows (the workspace filter applies). Letting go earlier cancels. A status line tells screen readers each step.
+- **Dismiss**, at the end of Done's heading, with the key and only while the column has cards: a quiet button. One click dismisses every card the column shows (the workspace filter applies), with no confirm, because nothing is deleted. It is disabled and says "Dismissing…" meanwhile; if a card fails, "Not all dismissed. Try again." shows beside it.
 
 ### Widget grid
 

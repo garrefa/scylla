@@ -8,7 +8,7 @@ import { ago, isAnswered } from "../lib/notices";
 import { groupCards, type Parents, type Row } from "../lib/parents";
 import type { Card } from "../lib/store";
 import { useFeed } from "./notices";
-import { CardModal, HoldButton, ProcView } from "./cardparts";
+import { CardModal, ProcView } from "./cardparts";
 import { WidgetGrid } from "./widgetgrid";
 import { menu } from "../menu/items";
 import { Background, Blocks, Commands, Context, CopyScope, Icon, Nav, Questions, Rich, ThemeSwitch, selecting } from "./parts";
@@ -71,6 +71,8 @@ export default function Page() {
   const [parentsErr, setParentsErr] = useState("");
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [sending, setSending] = useState<Record<string, boolean>>({});
+  const [dismissing, setDismissing] = useState(false);
+  const [dismissErr, setDismissErr] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [now, setNow] = useState(() => Date.now());
   const [prs, setPrs] = useState<Record<string, PrState>>({});
@@ -240,7 +242,13 @@ export default function Page() {
     if (!r?.ok) setErrors((x) => ({ ...x, [session]: r?.status === 403 ? "Wrong or missing key." : "Could not dismiss." }));
     return !!r?.ok;
   }
-  const dismissAll = async (sessions: string[]) => (await Promise.all(sessions.map(dismiss))).every(Boolean);
+  async function dismissAll(sessions: string[]) {
+    setDismissing(true);
+    setDismissErr("");
+    const ok = (await Promise.all(sessions.map(dismiss))).every(Boolean);
+    setDismissErr(ok ? "" : "Not all dismissed. Try again.");
+    setDismissing(false);
+  }
 
   const docPrompt = () => (docFrame.current?.contentDocument?.getElementById("page-prompt") as HTMLTextAreaElement | null)?.value.trim() ?? "";
   const docAnswered = (text: string) => /^ {3}Answer: (?!No answer yet\.$)/m.test(text);
@@ -333,7 +341,10 @@ export default function Page() {
               {cl.title} <em className={`tag${cl.id === "waiting" && by("waiting").length ? " human" : ""}`}>{by(cl.id).length}</em>
               {cl.id === "done" && key && by("done").length > 0 && (
                 <span className="donecount">
-                  <HoldButton label="Dismiss" title="Hold to dismiss every card in this column. Let go to cancel." busy="Dismissing…" done="Cards dismissed." failed="Not all dismissed. Try again." action={() => dismissAll(by("done").map((c) => c.session))} />
+                  <span role="status">{dismissErr}</span>
+                  <button type="button" className="btn quiet" title="Dismiss every card in this column" disabled={dismissing} onClick={() => dismissAll(by("done").map((c) => c.session))}>
+                    {dismissing ? "Dismissing…" : "Dismiss"}
+                  </button>
                 </span>
               )}
             </h2>

@@ -282,12 +282,6 @@ button.pick { cursor: pointer; }
 .pfacts div { display: grid; gap: 2px; }
 .pfacts dt { font: var(--oh-caption); color: var(--oh-muted); }
 .pfacts dd { font: var(--oh-ui); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-/* hold-to-confirm (APP-GUIDE): the done count */
-.hold { position: relative; isolation: isolate; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.hold-fill { position: absolute; inset: 0; z-index: -1; transform-origin: left; transform: scaleX(0); background: color-mix(in srgb, var(--oh-text) 12%, transparent); transition: transform var(--oh-motion-fast) var(--oh-ease); }
-.hold[data-holding] .hold-fill { transform: scaleX(1); transition: transform var(--hold-time, 1500ms) linear; }
-.hold[aria-busy="true"] { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .hold-fill { display: none; } }
 /* loading skeleton (APP-GUIDE "Loading skeleton"): shown after 300 ms so fast loads don't flash */
 .bone { display: block; height: 14px; border-radius: var(--oh-radius-pill); background: color-mix(in srgb, var(--oh-text) 12%, transparent); animation: bone 1.4s ease-in-out infinite; }
 .bone.small { height: 10px; }
