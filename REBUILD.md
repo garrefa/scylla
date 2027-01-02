@@ -683,22 +683,22 @@ npm test        # self-test, build, then all tests
 - `server.mjs` runs Next.js once and opens one listener per address.
 - It checks once a minute that its addresses still exist. If one is gone it exits, and launchd restarts it on the new one.
 
-Install the launchd file as `~/Library/LaunchAgents/io.oddh.sessions-dashboard.plist`, then:
+Install the launchd file as `~/Library/LaunchAgents/io.scylla.sessions.plist`, then:
 
 ```sh
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.oddh.sessions-dashboard.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.scylla.sessions.plist
 ```
 
 Restart after each change and build:
 
 ```sh
-launchctl kickstart -k gui/$(id -u)/io.oddh.sessions-dashboard
+launchctl kickstart -k gui/$(id -u)/io.scylla.sessions
 ```
 
 Stop and unload it:
 
 ```sh
-launchctl bootout gui/$(id -u)/io.oddh.sessions-dashboard
+launchctl bootout gui/$(id -u)/io.scylla.sessions
 ```
 
 The server only runs while the owner is signed in and the Mac is awake. Back up `data/` if the history matters.
@@ -954,21 +954,21 @@ export DASHBOARD_BIND DASHBOARD_PORT="${DASHBOARD_PORT:-8792}" NEXT_TELEMETRY_DI
 exec "$node" server.mjs
 ````
 
-### `~/Library/LaunchAgents/io.oddh.sessions-dashboard.plist`
+### `~/Library/LaunchAgents/io.scylla.sessions.plist`
 
 ````xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>io.oddh.sessions-dashboard</string>
-  <key>ProgramArguments</key><array><string>/Users/garrefa/workspaces/dashboard/start.sh</string></array>
-  <key>WorkingDirectory</key><string>/Users/garrefa/workspaces/dashboard</string>
+  <key>Label</key><string>io.scylla.sessions</string>
+  <key>ProgramArguments</key><array><string>/Users/garrefa/workspaces/scylla/start.sh</string></array>
+  <key>WorkingDirectory</key><string>/Users/garrefa/workspaces/scylla</string>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ThrottleInterval</key><integer>15</integer>
-  <key>StandardOutPath</key><string>/Users/garrefa/workspaces/dashboard/data/server.log</string>
-  <key>StandardErrorPath</key><string>/Users/garrefa/workspaces/dashboard/data/server.log</string>
+  <key>StandardOutPath</key><string>/Users/garrefa/workspaces/scylla/data/server.log</string>
+  <key>StandardErrorPath</key><string>/Users/garrefa/workspaces/scylla/data/server.log</string>
 </dict>
 </plist>
 ````
